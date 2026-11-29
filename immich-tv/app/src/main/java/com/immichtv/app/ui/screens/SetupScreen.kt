@@ -118,7 +118,7 @@ fun SetupScreen(
                 hint = "Address of your Immich server, starting with https://",
                 value = state.serverUrl,
                 onValueChange = { viewModel.updateServerUrl(it) },
-                placeholder = "https://immich.familieleijen.nl",
+                placeholder = "https://immich.example.com",
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Uri,
                     imeAction = ImeAction.Next

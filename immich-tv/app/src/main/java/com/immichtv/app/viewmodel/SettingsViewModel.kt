@@ -60,7 +60,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 return@launch
             }
             if (!url.startsWith("https://", ignoreCase = true)) {
-                _state.update { it.copy(error = "Use an https:// address, for example https://immich.familieleijen.nl") }
+                _state.update { it.copy(error = "Use an https:// address, for example https://immich.example.com") }
                 return@launch
             }
             _state.update { it.copy(isLoading = true, connectionStatus = "Connecting...", error = null) }
@@ -88,7 +88,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 return@launch
             }
             if (!url.startsWith("https://", ignoreCase = true)) {
-                _state.update { it.copy(error = "Use an https:// address, for example https://immich.familieleijen.nl") }
+                _state.update { it.copy(error = "Use an https:// address, for example https://immich.example.com") }
                 return@launch
             }
             _state.update { it.copy(isLoading = true, connectionStatus = "Signing in...", error = null) }

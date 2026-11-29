@@ -1,3 +1,12 @@
+import java.util.Properties
+
+// Release signing: read from immich-tv/release.properties, which build-release.sh
+// creates next to release.keystore. Both stay out of git (see .gitignore).
+val releaseProps = Properties().apply {
+    val f = rootProject.file("release.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -33,6 +42,14 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        if (!releaseProps.isEmpty) {
+            create("release") {
+                storeFile = rootProject.file(releaseProps.getProperty("storeFile"))
+                storePassword = releaseProps.getProperty("storePassword")
+                keyAlias = releaseProps.getProperty("keyAlias")
+                keyPassword = releaseProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -40,12 +57,13 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            // No code shrinking: Gson reads the API models by reflection,
+            // which R8 would break without extra keep-rules.
+            isMinifyEnabled = false
+            isShrinkResources = false
+            if (!releaseProps.isEmpty) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {

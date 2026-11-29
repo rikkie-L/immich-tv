@@ -120,7 +120,7 @@ class SetupWebServer(
             <form method="post" action="/submit">
               <input type="hidden" name="t" value="${escape(token)}">
               <label for="url">Server URL</label>
-              <input id="url" name="url" type="url" value="$url" placeholder="https://immich.familieleijen.nl" required>
+              <input id="url" name="url" type="url" value="$url" placeholder="https://immich.example.com" required>
               <small>Address of your Immich server, starting with https://</small>
               <label for="key">API Key</label>
               <input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>

@@ -14,3 +14,7 @@ immich-tv/.kotlin/
 immich-tv/build/
 immich-tv/app/build/
 immich-tv/captures/
+
+# Release signing key must never be baked into the image.
+immich-tv/release.keystore
+immich-tv/release.properties

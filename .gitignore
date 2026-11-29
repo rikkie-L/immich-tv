@@ -3,3 +3,7 @@ output/
 
 .DS_Store
 .claude/settings.local.json
+
+# Release signing key: never commit
+immich-tv/release.keystore
+immich-tv/release.properties

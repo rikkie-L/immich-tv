@@ -23,7 +23,7 @@
         android:banner="@drawable/ic_launcher"
         android:usesCleartextTraffic="false">
         <!-- HTTPS only: Immich is reached via the reverse proxy
-             (https://immich.familieleijen.nl). Plain http:// is refused.
+             (https://immich.example.com). Plain http:// is refused.
              The phone-setup page that the TV itself serves is not affected. -->
 
         <activity
